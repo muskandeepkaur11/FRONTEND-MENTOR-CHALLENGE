@@ -1,0 +1,64 @@
+/* News Homepage - Frontend Mentor assignment
+   Author: Muskan Deeр Kaur (student: muskandeep kaur)
+   Plain HTML/CSS/JS version */
+
+:root{
+  --bg: #f7f7f8;
+  --card-bg: #ffffff;
+  --accent: #0066ff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --radius: 8px;
+  --container: 1100px;
+  --gap: 1rem;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:var(--text); margin:0; -webkit-font-smoothing:antialiased}
+.container{max-width:var(--container); margin:0 auto; padding:1rem}
+
+/* Header */
+.site-header{background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); position:sticky; top:0; z-index:10}
+.header-inner{display:flex; align-items:center; gap:1rem; padding:0.75rem 1rem}
+.brand{font-weight:700; font-size:1.25rem; color:var(--accent)}
+.brand span{color:var(--muted); font-weight:400; margin-left:0.25rem}
+.nav{margin-left:auto}
+.nav-list{list-style:none; display:flex; gap:1rem; margin:0; padding:0; align-items:center}
+.nav-list a{color:var(--text); text-decoration:none; padding:0.35rem 0.5rem; border-radius:6px}
+.nav-list a:hover{background:rgba(0,102,255,0.06); color:var(--accent)}
+
+/* Hamburger */
+.hamburger{display:none; background:none; border:0; font-size:1.5rem; cursor:pointer}
+
+/* Hero */
+.hero{display:grid; gap:1rem; grid-template-columns:2fr 1fr; margin:1.25rem 0}
+.hero-main{background:var(--card-bg); padding:1.25rem; border-radius:var(--radius); box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+.hero-main h1{margin-top:0; font-size:1.5rem}
+.meta{color:var(--muted); font-size:0.875rem; margin:0.5rem 0}
+.hero-side{background:var(--card-bg); padding:1rem; border-radius:var(--radius); height:max-content; box-shadow:0 6px 18px rgba(15,23,42,0.04)}
+.top-list{list-style:none; padding:0; margin:0}
+.top-list li{margin:0.5rem 0}
+.top-list a{color:var(--text); text-decoration:none}
+
+/* Grid of articles */
+.news-grid{display:grid; gap:1rem; grid-template-columns:repeat(2,1fr); margin-bottom:2rem}
+.card{background:var(--card-bg); border-radius:var(--radius); overflow:hidden; box-shadow:0 6px 18px rgba(15,23,42,0.04); padding:0}
+.card img{width:100%; height:auto; display:block}
+.card h4{margin:0.75rem 1rem 0.25rem 1rem}
+.card p{margin:0.25rem 1rem 1rem 1rem; color:var(--muted)}
+.read-link{display:inline-block; margin:0 1rem 1rem 1rem; color:var(--accent); text-decoration:none; font-weight:600}
+
+/* Buttons */
+.btn{display:inline-block; background:var(--accent); color:#fff; padding:0.5rem 0.75rem; border-radius:6px; text-decoration:none; font-weight:600}
+
+/* Footer */
+.site-footer{padding:2rem 0; text-align:center; color:var(--muted); font-size:0.9rem; border-top:1px solid rgba(0,0,0,0.04); background:transparent}
+
+/* Responsive */
+@media (max-width: 900px){
+  .hero{grid-template-columns:1fr; }
+  .news-grid{grid-template-columns:1fr;}
+  .nav-list{display:none}
+  .hamburger{display:block}
+}
